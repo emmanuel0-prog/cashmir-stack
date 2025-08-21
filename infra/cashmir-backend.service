@@ -1,0 +1,14 @@
+[Unit]
+Description=Cashmir Django (gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/cashmir-backend
+Environment="DJANGO_SETTINGS_MODULE=cashmir.settings"
+ExecStart=/var/www/cashmir-backend/.venv/bin/gunicorn cashmir.wsgi:application --bind 127.0.0.1:8001 --workers 3
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
